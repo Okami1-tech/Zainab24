@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sarauniya 👑💜</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:#08060a;
+    color:#fff;
+    font-family:Arial,sans-serif;
+}
+
+/* ROOM */
+
+.room{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #24152a 0%,
+            #100b12 48%,
+            #050407 100%
+        );
+}
+
+/* soft light */
+
+.light{
+    position:absolute;
+
+    width:260px;
+    height:260px;
+
+    left:50%;
+    top:35%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+        rgba(190,111,214,.08);
+
+    filter:blur(55px);
+
+    transition:
+        transform 2s ease,
+        opacity 2s ease;
+}
+
+/* floor */
+
+.floor{
+    position:absolute;
+
+    left:-10%;
+    bottom:-18%;
+
+    width:120%;
+    height:45%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255,255,255,.015),
+            rgba(0,0,0,.25)
+        );
+
+    transform:
+        perspective(400px)
+        rotateX(55deg);
+
+    transform-origin:top;
+}
+
+/* INTRO */
+
+.screen{
+    position:absolute;
+    inset:0;
+
+    z-index:20;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #1b0e20,
+            #050407 72%
+        );
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.screen.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.intro{
+    width:88%;
+    max-width:370px;
+}
+
+.intro-small{
+    color:#806b84;
+
+    font-size:9px;
+    letter-spacing:4px;
+
+    margin-bottom:20px;
+}
+
+.intro h1{
+    font-family:Georgia,serif;
+
+    font-size:
+        clamp(31px,9vw,45px);
+
+    line-height:1.18;
+
+    font-weight:normal;
+
+    margin-bottom:17px;
+}
+
+.intro p{
+    color:#a69ba8;
+
+    font-family:Georgia,serif;
+
+    font-size:14px;
+
+    line-height:1.8;
+}
+
+.door-btn{
+
+    margin-top:29px;
+
+    padding:15px 28px;
+
+    border-radius:50px;
+
+    border:
+        1px solid
+        rgba(212,160,230,.28);
+
+    background:
+        rgba(144,63,180,.10);
+
+    color:#dbb3e7;
+
+    font-size:10px;
+
+    letter-spacing:3px;
+
+    cursor:pointer;
+}
+
+/* DOOR */
+
+.door-area{
+
+    position:absolute;
+
+    left:50%;
+    top:48%;
+
+    transform:
+        translate(-50%,-50%);
+
+    width:150px;
+    height:210px;
+
+    perspective:800px;
+
+    opacity:0;
+
+    transition:opacity 1s ease;
+}
+
+.door-area.show{
+    opacity:1;
+}
+
+.door-frame{
+
+    position:absolute;
+
+    inset:0;
+
+    border:
+        4px solid
+        #4a304d;
+
+    background:#120b15;
+
+    box-shadow:
+        0 0 40px
+        rgba(0,0,0,.6);
+}
+
+.door{
+
+    position:absolute;
+
+    inset:8px;
+
+    transform-origin:left center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #29152e,
+            #120b15
+        );
+
+    border:
+        1px solid
+        rgba(220,170,235,.12);
+
+    transition:
+        transform 1.2s
+        cubic-bezier(.7,0,.2,1);
+}
+
+.door.open{
+    transform:
+        rotateY(-105deg);
+}
+
+.knob{
+
+    position:absolute;
+
+    right:17px;
+    top:50%;
+
+    width:9px;
+    height:9px;
+
+    border-radius:50%;
+
+    background:#d1a4db;
+
+    box-shadow:
+        0 0 10px
+        rgba(210,160,225,.5);
+}
+
+.door-word{
+
+    position:absolute;
+
+    width:100%;
+
+    top:43%;
+
+    text-align:center;
+
+    font-family:Georgia,serif;
+
+    color:#c99dd4;
+
+    font-size:13px;
+
+    letter-spacing:2px;
+}
+
+/* ROOM OBJECTS */
+
+.objects{
+
+    position:absolute;
+
+    left:50%;
+    top:48%;
+
+    transform:
+        translate(-50%,-50%);
+
+    width:92%;
+    max-width:420px;
+
+    height:360px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:
+        opacity 1s ease;
+}
+
+.objects.show{
+    opacity:1;
+
+    pointer-events:auto;
+}
+
+.object{
+
+    position:absolute;
+
+    width:70px;
+    height:70px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:30px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    border:
+        1px solid
+        rgba(225,180,235,.12);
+
+    box-shadow:
+        0 10px 35px
+        rgba(0,0,0,.25);
+
+    cursor:pointer;
+
+    transition:
+        transform .3s ease,
+        background .3s ease;
+}
+
+.object:active{
+    transform:scale(.91);
+}
+
+.object:hover{
+    background:
+        rgba(191,113,215,.08);
+}
+
+.flower{
+    left:8%;
+    top:15%;
+}
+
+.music{
+    right:8%;
+    top:15%;
+}
+
+.book{
+    left:10%;
+    bottom:15%;
+}
+
+.cup{
+    right:10%;
+    bottom:15%;
+}
+
+.crown{
+    left:50%;
+    top:43%;
+
+    transform:
+        translateX(-50%);
+
+    width:82px;
+    height:82px;
+
+    border-radius:50%;
+
+    font-size:34px;
+}
+
+.crown:active{
+    transform:
+        translateX(-50%)
+        scale(.91);
+}
+
+.mirror{
+    position:absolute;
+
+    left:50%;
+    top:47%;
+
+    transform:
+        translate(-50%,-50%)
+        scale(.75);
+
+    width:105px;
+    height:135px;
+
+    border-radius:
+        50% 50% 45% 45%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #302137,
+            #130d17
+        );
+
+    border:
+        2px solid
+        rgba(219,172,231,.25);
+
+    box-shadow:
+        0 0 40px
+        rgba(188,100,214,.13);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.mirror.show{
+
+    opacity:1;
+
+    transform:
+        translate(-50%,-50%)
+        scale(1);
+
+    pointer-events:auto;
+}
+
+.mirror span{
+
+    font-family:Georgia,serif;
+
+    color:#bfaac4;
+
+    font-size:11px;
+
+    text-align:center;
+
+    line-height:1.5;
+}
+
+/* LABEL */
+
+.hint{
+
+    position:absolute;
+
+    left:50%;
+    bottom:8%;
+
+    transform:translateX(-50%);
+
+    width:90%;
+
+    text-align:center;
+
+    color:#625666;
+
+    font-size:9px;
+
+    letter-spacing:2px;
+
+    opacity:0;
+
+    transition:opacity .8s ease;
+}
+
+.hint.show{
+    opacity:1;
+}
+
+/* MESSAGE */
+
+.message{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:30;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:30px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(30,16,36,.98),
+            rgba(5,4,7,.99) 75%
+        );
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+        opacity 1s ease;
+}
+
+.message.show{
+
+    opacity:1;
+    visibility:visible;
+}
+
+.message-inner{
+
+    width:92%;
+    max-width:430px;
+
+    animation:
+        messageIn 1.2s ease forwards;
+}
+
+@keyframes messageIn{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0);
+    }
+
+}
+
+.message-small{
+
+    color:#806c84;
+
+    font-size:9px;
+
+    letter-spacing:3px;
+
+    margin-bottom:18px;
+}
+
+.message h2{
+
+    font-family:Georgia,serif;
+
+    font-size:
+        clamp(28px,8vw,41px);
+
+    font-weight:normal;
+
+    line-height:1.2;
+
+    margin-bottom:23px;
+}
+
+.message p{
+
+    color:#b9acba;
+
+    font-family:Georgia,serif;
+
+    font-size:
+        clamp(14px,3.8vw,17px);
+
+    line-height:1.9;
+}
+
+.message .emphasis{
+
+    display:block;
+
+    margin:18px 0;
+
+    color:#dda9eb;
+
+    font-size:
+        clamp(17px,4.5vw,21px);
+}
+
+.signature{
+
+    margin-top:24px;
+
+    color:#78677c;
+
+    font-size:9px;
+
+    letter-spacing:2px;
+}
+
+.close{
+
+    margin-top:24px;
+
+    background:none;
+
+    border:none;
+
+    color:#68596b;
+
+    font-size:9px;
+
+    letter-spacing:2px;
+
+    cursor:pointer;
+}
+
+/* object note */
+
+.note{
+
+    position:fixed;
+
+    z-index:25;
+
+    left:50%;
+    top:75%;
+
+    transform:
+        translate(-50%,0);
+
+    width:86%;
+    max-width:340px;
+
+    text-align:center;
+
+    color:#d0bfd3;
+
+    font-family:Georgia,serif;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:
+        opacity .6s ease,
+        transform .6s ease;
+}
+
+.note.show{
+
+    opacity:1;
+
+    transform:
+        translate(-50%,-10px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="room">
+
+    <div class="light" id="light"></div>
+
+    <div class="floor"></div>
+
+
+    <!-- INTRO -->
+
+    <div class="screen" id="intro">
+
+        <div class="intro">
+
+            <div class="intro-small">
+                A LITTLE PLACE I MADE FOR YOU
+            </div>
+
+            <h1>
+                I need you to do<br>
+                something for me.
+            </h1>
+
+            <p>
+                Don't smile yet. 🌚
+                <br><br>
+                And don't ask questions.
+            </p>
+
+            <button
+                class="door-btn"
+                onclick="enterRoom()"
+            >
+                OPEN THE DOOR
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- DOOR -->
+
+    <div
+        class="door-area"
+        id="doorArea"
+    >
+
+        <div class="door-frame"></div>
+
+        <div
+            class="door"
+            id="door"
+            onclick="openDoor()"
+        >
+
+            <div class="door-word">
+                SARAUNIYA 👑
+            </div>
+
+            <div class="knob"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- OBJECTS -->
+
+    <div
+        class="objects"
+        id="objects"
+    >
+
+        <div
+            class="object flower"
+            onclick="showNote(
+                'For the softness you carry, even when you don\\'t realize it. 🌷'
+            )"
+        >
+            🌷
+        </div>
+
+        <div
+            class="object music"
+            onclick="showNote(
+                'For the voice you claim isn\\'t beautiful... meanwhile I could listen to it all day. 🎙️💜'
+            )"
+        >
+            🎙️
+        </div>
+
+        <div
+            class="object book"
+            onclick="showNote(
+                'For the way you push me to become better, even in the little things. 📖'
+            )"
+        >
+            📖
+        </div>
+
+        <div
+            class="object cup"
+            onclick="showNote(
+                'For all the little moments with you that somehow become my favourite parts of the day. ☕'
+            )"
+        >
+            ☕
+        </div>
+
+        <div
+            class="object crown"
+            onclick="showNote(
+                'Because you are not just someone I love. You are my Sarauniya. 👑💜'
+            )"
+        >
+            👑
+        </div>
+
+        <!-- MIRROR -->
+
+        <div
+            class="mirror"
+            id="mirror"
+            onclick="openMirror()"
+        >
+
+            <span>
+                TAP ME
+                <br><br>
+                🪞
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="hint"
+        id="hint"
+    >
+        TOUCH THE LITTLE THINGS AROUND YOU
+    </div>
+
+
+    <div
+        class="note"
+        id="note"
+    ></div>
+
+
+    <!-- FINAL MESSAGE -->
+
+    <div
+        class="message"
+        id="message"
+    >
+
+        <div class="message-inner">
+
+            <div class="message-small">
+                FOR THE GIRL I CHOOSE
+            </div>
+
+            <h2>
+                Look at yourself,
+                Sarauniya. 👑
+            </h2>
+
+            <p>
+
+                Not the version of yourself
+                you think you have to be.
+
+                <br><br>
+
+                Not a perfect girl.
+                Not someone who always
+                has everything figured out.
+
+                <span class="emphasis">
+                    Just you.
+                </span>
+
+                The girl who sings and says
+                she can't sing. 😂
+
+                <br>
+
+                The girl who tells me to study
+                when I don't feel like studying.
+
+                <br>
+
+                The girl whose voice can
+                completely change my mood.
+
+                <br>
+
+                The girl who somehow became
+                such a beautiful part of my life
+                that I can't imagine having
+                never met her.
+
+                <span class="emphasis">
+                    That's my Sarauniya. 💜
+                </span>
+
+                If I could give you one thing
+                tonight, it wouldn't be flowers,
+                money, or anything expensive.
+
+                <br><br>
+
+                I'd give you the ability to see
+                yourself through my eyes
+                for just five minutes.
+
+                <br><br>
+
+                Then you'd finally understand
+                why I look at you and think:
+
+                <span class="emphasis">
+                    “How did I get this lucky?” 😩💜
+                </span>
+
+            </p>
+
+            <div class="signature">
+                — Your man 🌚💜
+            </div>
+
+            <button
+                class="close"
+                onclick="closeMessage()"
+            >
+                CLOSE THE DOOR
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const intro =
+    document.getElementById("intro");
+
+const doorArea =
+    document.getElementById("doorArea");
+
+const door =
+    document.getElementById("door");
+
+const objects =
+    document.getElementById("objects");
+
+const mirror =
+    document.getElementById("mirror");
+
+const hint =
+    document.getElementById("hint");
+
+const note =
+    document.getElementById("note");
+
+const message =
+    document.getElementById("message");
+
+const light =
+    document.getElementById("light");
+
+
+let doorOpened=false;
+
+
+/* ENTER */
+
+function enterRoom(){
+
+    intro.classList.add("hide");
+
+    setTimeout(()=>{
+
+        doorArea.classList.add("show");
+
+    },700);
+
+}
+
+
+/* OPEN DOOR */
+
+function openDoor(){
+
+    if(doorOpened) return;
+
+    doorOpened=true;
+
+    door.classList.add("open");
+
+    light.style.transform=
+        "translate(-50%,-50%) scale(1.6)";
+
+    setTimeout(()=>{
+
+        objects.classList.add("show");
+
+        hint.classList.add("show");
+
+        /*
+           The mirror appears last.
+        */
+
+        setTimeout(()=>{
+
+            mirror.classList.add("show");
+
+        },1800);
+
+    },900);
+
+}
+
+
+/* OBJECT NOTES */
+
+let noteTimer;
+
+function showNote(text){
+
+    note.textContent=text;
+
+    note.classList.add("show");
+
+    clearTimeout(noteTimer);
+
+    noteTimer=setTimeout(()=>{
+
+        note.classList.remove("show");
+
+    },3000);
+
+}
+
+
+/* MIRROR */
+
+function openMirror(){
+
+    note.classList.remove("show");
+
+    objects.classList.remove("show");
+
+    hint.classList.remove("show");
+
+    light.style.transform=
+        "translate(-50%,-50%) scale(2.3)";
+
+    setTimeout(()=>{
+
+        message.classList.add("show");
+
+    },700);
+
+}
+
+
+/* CLOSE */
+
+function closeMessage(){
+
+    message.classList.remove("show");
+
+    setTimeout(()=>{
+
+        location.reload();
+
+    },800);
+
+}
+
+</script>
+
+</body>
+</html>
